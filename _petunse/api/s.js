@@ -25,6 +25,7 @@ const page=(r,code,base,send)=>{const u=`${base}/s/${code}`,img=`${u}.jpg?v=${ve
 <meta property="og:image" content="${img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600"><meta property="og:image:alt" content="${e(r.alt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${img}">
 <link rel="icon" type="image/png" href="/icon.png"><link rel="apple-touch-icon" href="/icon.png">
+<script src="/kk.js" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 *{box-sizing:border-box;margin:0}html{height:100%}body{min-height:100%;background:${r.bg};color:${dark?'#14122b':'#fff'};font:17px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
@@ -34,7 +35,7 @@ main{max-width:480px;margin:auto;min-height:100dvh;padding:18px 20px max(28px,en
 img{display:block;width:100%;height:auto;border-radius:20px;border:3px solid #14122b;background:#ffffff30}
 h1{font-size:clamp(28px,8.4vw,36px);line-height:1.24;font-weight:800;letter-spacing:-.03em;margin-top:30px;text-wrap:balance}p{margin-top:12px;opacity:.92}
 .g{display:grid;gap:10px}.g>*{display:grid;place-items:center;min-height:58px;border:0;border-radius:18px;padding:12px 22px;font:inherit;font-size:18px;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
-.a{background:${dark?'#14122b':'#d9ff43'};color:${dark?'#fff':'#14122b'}}.b{background:${dark?'#14122b14':'#ffffff24'};color:inherit}
+.g>:disabled{opacity:.55}.a{background:${dark?'#14122b':'#d9ff43'};color:${dark?'#fff':'#14122b'}}.b{background:${dark?'#14122b14':'#ffffff24'};color:inherit}
 </style>
 </head>
 <body><main>
@@ -44,7 +45,7 @@ h1{font-size:clamp(28px,8.4vw,36px);line-height:1.24;font-weight:800;letter-spac
 <div class="g">${send?`<button class="a" id="sh">공유창 열기</button><a class="b" href="/?go=${r.go}">${e(r.cta)}</a>`:`<a class="a" href="/?go=${r.go}">${e(r.cta)}</a><button class="b" id="sh">이 그림 공유하기</button>`}</div>
 </main>
 <script>
-{const b=document.getElementById('sh'),t=${JSON.stringify(r.t).replace(/</g,'\\u003c')}+'\\n'+location.origin+location.pathname;b.onclick=async()=>{if(navigator.share)try{await navigator.share({title:${JSON.stringify(NAME)},text:t});return}catch(e){if(e&&e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);b.textContent='복사했어요. 대화창에 붙여넣어 주세요'}catch{prompt('이 글을 복사해 주세요',t)}}}
+{const b=document.getElementById('sh'),t=${JSON.stringify(r.t).replace(/</g,'\\u003c')}+'\\n'+location.origin+location.pathname;b.onclick=async()=>{if(window.KTALK&&KTALK.talk){b.disabled=true;const k=await KTALK.send(${JSON.stringify(r.t+'\n'+r.d).replace(/</g,'\\u003c')},${JSON.stringify(code)});b.disabled=false;if(k)return}if(navigator.share)try{await navigator.share({title:${JSON.stringify(NAME)},text:t});return}catch(e){if(e&&e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);b.textContent='복사했어요. 대화창에 붙여넣어 주세요'}catch{prompt('이 글을 복사해 주세요',t)}}}
 </script>
 </body></html>`};
 module.exports=async(req,res)=>{

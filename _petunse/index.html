@@ -12,6 +12,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://petunse.vercel.app/">
 <link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<script src="kk.js" defer></script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Batang:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
@@ -3257,7 +3258,7 @@ const same=g=>{if(KIND[g].free){go(g);return}const me1=g=='own'&&(mine()||(main?
 /* 오늘의 한 장: 운세를 보던 아이로 바로 뽑는다 */
 const quick1=()=>{const q=o;if(main){o=main;main=null}rebuild();was=o.pn+o.sp;Object.assign(o,{pn:q.pn,sp:q.sp});commit('tarot1')};
 /* 새 화면들 안의 버튼 */
-$('app').addEventListener('click',e=>{const sh=e.target.closest('[data-share]');if(sh){shareIt(sh.dataset.msg,sh.dataset.share);return}const ox=e.target.closest('[data-ox]');if(ox){const S=J(get('mn-ox'),{}),k=xkey(view),i=+ox.dataset.ox,L=S[k]||[];S[k]=L.includes(i)?L.filter(n=>n!=i):[...L,i];put('mn-ox',JSON.stringify(S));ox.setAttribute('aria-pressed',S[k].includes(i));return}if(e.target.closest('[data-stamp]')){doStamp();return}const t=e.target.closest('[data-go],[data-start],[data-save],[data-mo]');if(!t)return;const d=t.dataset,mineV=t.closest('#v-book,#v-fam,#v-day,#v-hall,#v-care,#v-paw,#v-pf');
+$('app').addEventListener('click',e=>{const sh=e.target.closest('[data-share]');if(sh){shareIt(sh.dataset.msg,sh.dataset.share,sh);return}const ox=e.target.closest('[data-ox]');if(ox){const S=J(get('mn-ox'),{}),k=xkey(view),i=+ox.dataset.ox,L=S[k]||[];S[k]=L.includes(i)?L.filter(n=>n!=i):[...L,i];put('mn-ox',JSON.stringify(S));ox.setAttribute('aria-pressed',S[k].includes(i));return}if(e.target.closest('[data-stamp]')){doStamp();return}const t=e.target.closest('[data-go],[data-start],[data-save],[data-mo]');if(!t)return;const d=t.dataset,mineV=t.closest('#v-book,#v-fam,#v-day,#v-hall,#v-care,#v-paw,#v-pf');
  if(d.go){d.go=='tarot1'&&view=='day'?quick1():go(d.go);return}if(!mineV)return;
  if(d.start)begin(d.start);else if(d.save)savePic(t);else if(d.mo){const m=$('mo'+d.mo);m.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});m.classList.remove('fl0');void m.offsetWidth;m.classList.add('fl0')}});
 /* ---------- 그림 저장 ----------
@@ -3281,13 +3282,15 @@ const BRN='petunse-멍냥궁합',LKID=["말티즈","토이 푸들","믹스견","
 const lkN=()=>Math.max(0,LKID.indexOf(petF())),gN=()=>o.mg=='m'?'m':'f',shC=(...L)=>L.join('-');
 const shM=()=>shC('m',x.score,x.s,lkN(),gN())+(o.rb?'-r':''),shS=()=>shC('s',story().art,lkN(),gN());
 const SHI='<svg class="shi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.8 7.6 12 3.4l4.200 4.200M5 11.500V20h14v-8.500"/></svg>',shB=(t,msg,code,id='')=>`<button class="go alt" ${id&&`id="${id}" `}data-share="${code}" data-msg="${esc(msg)}">${SHI}${t}</button>`;
-async function shareIt(msg,code){const u=SITE+'s/'+code,t=msg+'\n'+u;if(navigator.share&&!inC)try{await navigator.share({title:BRN,text:t});return}catch(e){if(e?.name=='AbortError')return}sendBox(t,u)}
+/* 웹에 올린 판에는 window.KTALK(web/share/kk.js)가 있다. 안드로이드 카톡 안에서는 휴대폰 공유창이 없어서 카톡의 보내기 화면을 연다 */
+async function shareIt(msg,code,el){const u=SITE+'s/'+code,t=msg+'\n'+u;if(window.KTALK?.talk){if(el)el.disabled=true;const k=await window.KTALK.send(msg,code);if(el)el.disabled=false;if(k)return}if(navigator.share&&!inC)try{await navigator.share({title:BRN,text:t});return}catch(e){if(e?.name=='AbortError')return}sendBox(t,u,msg,code)}
 /* 공유창이 없는 곳(안드로이드 카톡 안의 화면 같은 곳): 글과 주소를 복사하고, 어떻게 보이는지 보여준다 */
 const putClip=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{}const a=$('sda'),h=a.hidden;a.hidden=false;a.value=t;a.select();a.setSelectionRange(0,t.length);let k=false;try{k=document.execCommand('copy')}catch{}a.hidden=h;return k};
-async function sendBox(t,u){const D=$('snd'),I=$('sdi'),kk=/KAKAOTALK/i.test(navigator.userAgent)&&/Android/i.test(navigator.userAgent);$('sda').hidden=true;$('sda').value=t;I.hidden=true;I.onload=()=>{I.hidden=false};I.src=u+'.jpg';D.showModal();
+async function sendBox(t,u,msg,code){const D=$('snd'),I=$('sdi'),O=$('sdo'),K=window.KTALK,kk=/KAKAOTALK/i.test(navigator.userAgent)&&/Android/i.test(navigator.userAgent);$('sda').hidden=true;$('sda').value=t;I.hidden=true;I.onload=()=>{I.hidden=false};I.src=u+'.jpg'+(K?'?v='+K.v:'');D.showModal();
  const say=ok=>{$('sdt').textContent=ok?'글과 주소를 복사했어요':'이 글을 복사해 주세요';$('sdp').textContent=ok?'대화창에 붙여넣으면 결과 그림이 함께 보여요.':'아래 글을 길게 눌러 복사한 다음 대화창에 붙여넣어 주세요.';$('sda').hidden=ok;$('sdc').textContent=ok?'다시 복사하기':'복사하기'};
  say(await putClip(t));$('sdc').onclick=async()=>{const ok=await putClip(t);say(ok);if(ok)$('sdc').textContent='복사했어요'};
- $('sdo').hidden=!kk;$('sdo').onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?send=1')}}
+ O.hidden=!kk;O.textContent='공유창 열기';O.onclick=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(u+'?send=1')};
+ if(K&&!kk){O.onclick=()=>K.send(msg,code);K.load().then(()=>{O.textContent='카카오톡 공유하기';O.hidden=false},()=>{})}}
 $('sdx').onclick=()=>$('snd').close();$('snd').addEventListener('click',e=>{if(e.target==$('snd'))$('snd').close()});
 /* ---------- 넘어가는 장면 ---------- */
 async function ritual1(g){if(g=='day'||g=='hall'){go(g);return}if(g=='letter'){mailIn();return}
