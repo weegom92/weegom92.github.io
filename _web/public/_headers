@@ -1,7 +1,7 @@
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: script-src 'self' 'sha256-J0JPCEnY89NEdcZNfFiAGhvfAxGq/OJWxwT9smY0/44=' 'sha256-4dCiUPE5at5kCQxV6UJ50J2L1JJlxNlttznmiykLX9Q=' https://t1.kakaocdn.net; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://*.kakao.com
+  Content-Security-Policy: script-src 'self' 'sha256-ALx3QzoDkbxwN7ysjhb58eKNb7Ji8o2/RSsp147JsDg=' 'sha256-4dCiUPE5at5kCQxV6UJ50J2L1JJlxNlttznmiykLX9Q=' https://t1.kakaocdn.net; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' https://*.kakao.com
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /img/*
   Cache-Control: public, max-age=31536000, immutable
