@@ -47,8 +47,9 @@ check) # 실제 주소에서 하나씩 열어 본다
   t(){ local r n; for n in 1 2 3 4 5 6; do r=$(curl -s -o /tmp/o -w '%{http_code} %{content_type}' "$SITE$1") || true; [[ "$r" == 5* || "$r" == 000* ]] || break; sleep 8; done; if [[ "$r" == $2* ]]; then echo "ok   $1 → $r $(stat -c %s /tmp/o)"; else echo "실패 $1 → $r (바란 것 $2)"; bad=$((bad+1)); fi; }
   t / '200 text/html'; t /privacy '200 text/html'; t /mv '200 text/html'; t /kk.js '200 '; t /og.jpg '200 image/jpeg'; t /s/m-93-give-19-f '200 text/html'; t /s/m-93-give-19-f.jpg '200 image/jpeg'; t /s/c-1099.jpg '200 image/jpeg'; t /s/x-1 '302'; t /api/me '401 application/json'; t /no/such '404'
   L=$(curl -s -o /dev/null -w '%{redirect_url}' -H "Cookie: pt_st=$(printf 'a%.0s' $(seq 24)).i.1" "$SITE/api/login"); echo "로그인 단추가 가는 곳: ${L%%\?*}"
-  if [[ "$L" == "$KA"/* ]]; then U=$(curl -sL --retry 2 --max-time 25 -A 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' -H 'Accept-Language: ko' -o /tmp/kk -w '%{http_code} %{url_effective}' "$L") || true; e=$(grep -oE 'KOE[0-9]{3}' /tmp/kk | head -1 || true)
-    if [ -n "$e" ] || [[ "$U" != 200* ]]; then echo "실패 카카오 로그인 화면 → ${U%%\?*} $e"; bad=$((bad+1)); else echo "ok   카카오 로그인 화면 → ${U%%\?*}"; fi; fi
+  if [[ "$L" == "$KA"/* ]]; then U=$(curl -sL --retry 2 --max-time 25 -A 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)' -H 'Accept-Language: ko' -o /tmp/kk -w '%{http_code} %{url_effective}' "$L") || true; e=$(grep -oE 'KOE[0-9]{3}' /tmp/kk 2>/dev/null | head -1 || true)
+    if [ -z "$e" ] && [[ "$U" == 000* ]]; then echo "::warning::이 자리에서 카카오에 닿지 못해서 로그인 화면은 보지 못했어요. 사이트는 올라갔어요"
+    elif [ -n "$e" ] || [[ "$U" != 200* ]]; then echo "실패 카카오 로그인 화면 → ${U%%\?*} $e"; bad=$((bad+1)); else echo "ok   카카오 로그인 화면 → ${U%%\?*}"; fi; fi
   [ $bad = 0 ] || stop "실제 주소에서 $bad 가지가 이상해요";;
 *) stop "모르는 일: ${1:-}";;
 esac
