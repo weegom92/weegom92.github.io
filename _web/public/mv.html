@@ -16,7 +16,7 @@
   const t=z[0]=='z'?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(b),j=JSON.parse(t),D={};
   const go=String(j.s||'').match(/^\?go=[a-z0-9]{1,12}$/),h=String(j.h||'').match(/^#[a-z]+[0-9]*(-\d+)?$/);to='/'+(go?go[0]:'')+(h?h[0]:'');
   const tidy=v=>typeof v=='string'?/^data:/.test(v)?/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'':v.replace(/[<>]/g,''):Array.isArray(v)?v.map(tidy):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,q])=>[tidy(k),tidy(q)])):v;
-  for(const k in j.d)if(/^mn-(mine|match|yeop|book|log|pay|tcr|cur|hall|mood|day|rep|ms|ox|psp|pun|pgn)$/.test(k)&&typeof j.d[k]=='string'){const v=j.d[k];try{const q=JSON.parse(v);if(k=='mn-hall')for(const i in q.h)if(!q.h[i]?.o?.pn)delete q.h[i];D[k]=typeof q=='object'?JSON.stringify(tidy(q)):String(q)}catch{if(k=='mn-ms')D[k]=tidy(v)}}
+  for(const k in j.d)if(/^mn-(mine|match|yeop|book|log|pay|tcr|cur|hall|mood|day|rep|ms|ox|psp|pun|pgn|ckl)$/.test(k)&&typeof j.d[k]=='string'){const v=j.d[k];try{const q=JSON.parse(v);if(k=='mn-hall')for(const i in q.h)if(!q.h[i]?.o?.pn)delete q.h[i];D[k]=typeof q=='object'?JSON.stringify(tidy(q)):String(q)}catch{if(k=='mn-ms')D[k]=tidy(v)}}
   if(Object.keys(D).length)localStorage.setItem('mn-mv',JSON.stringify(D))}
 }catch{}location.replace(to)})();
 </script>
