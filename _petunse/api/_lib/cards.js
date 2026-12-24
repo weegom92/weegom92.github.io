@@ -39,7 +39,7 @@ const KINDS={
  c([i]){const h=IN(A.COOK,i);seat();return{...side({bg:'#ffd6a8',fg:INK,pet:'#e0524f',tag:'멍냥 포춘쿠키',tb:INK,tc:'#ffe27a',big:h,ph:240,pic:A.frame('ck',A.ckArt(true),'',400,240)}),t:h,h,d:'오늘의 한 줄을 뽑아보세요.',go:'cookie',cta:'나도 쿠키 깨보기',alt:`포춘쿠키, ${h}`}}
 };
 /* 정해진 모양의 코드만 읽는다. 다른 글자가 하나라도 있으면 그림도 쪽도 만들지 않는다 */
-const RX={m:/^(\d{1,3})-([a-z]{3,6})-(\d{1,3})-([fm])(?:-(r))?$/,s:/^([a-z]{3,8})-(\d{1,3})-([fm])$/,y:/^(20\d\d)-(\d)-(\d{1,3})$/,o:/^(20\d\d)-(\d)-([fm])$/,n:/^(\d)-(\d{1,3})$/,f:/^(\d{1,3})$/,c:/^(\d{1,2})$/};
+const RX={m:/^(\d{1,3})-([a-z]{3,6})-(\d{1,3})-([fm])(?:-(r))?$/,s:/^([a-z]{3,8})-(\d{1,3})-([fm])$/,y:/^(20\d\d)-(\d)-(\d{1,3})$/,o:/^(20\d\d)-(\d)-([fm])$/,n:/^(\d)-(\d{1,3})$/,f:/^(\d{1,3})$/,c:/^(\d{1,4})$/};
 const read=code=>{const k=String(code||''),q=/^[msyonfc]-/.test(k)&&k.length<32&&k.slice(2).match(RX[k[0]]);if(!q)throw Error('code');A.reset();return KINDS[k[0]](q.slice(1))};
 const card=code=>{const r=read(code),b=outl(r.s);return`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${A.defs()}</defs><rect width="${W}" height="${H}" fill="${r.bg}"/>${b}</svg>`};
 module.exports={read,card,KINDS};

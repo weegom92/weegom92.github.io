@@ -42,11 +42,11 @@ h1{font-size:clamp(28px,8.4vw,36px);line-height:1.24;font-weight:800;letter-spac
 <body><main>
 <a class="n" href="/"><span><i>pet</i>unse-멍냥궁합</span></a>
 <div class="c"><img src="/s/${code}.jpg?v=${ver}" width="1200" height="600" alt="${e(r.alt)}">
-<h1>${e(send?'이 그림을 친구에게 보내보세요':r.d)}</h1><p>${send?'공유창을 열면 그림과 주소가 함께 가요.':r.go=='cookie'?'쿠키는 발도장 1개로 깰 수 있어요.':'생일과 이름을 넣으면 무료로 먼저 볼 수 있어요.'}</p>${send?'':`<p class="w"><svg viewBox="0 0 60 56" aria-hidden="true"><ellipse cx="30" cy="38" rx="14" ry="11.5"/><ellipse cx="11" cy="24" rx="5.5" ry="7"/><ellipse cx="23" cy="13" rx="5.5" ry="7.5"/><ellipse cx="38" cy="13" rx="5.5" ry="7.5"/><ellipse cx="50" cy="24" rx="5.5" ry="7"/></svg><span>${r.go=='cookie'?'처음 오셨다면 환영 발도장 2개를 드려요.':'처음 오셨다면 무료 운세를 여는 발도장 2개도 드려요.'}</span></p>`}</div>
+<h1>${e(send?'이 그림을 친구에게 보내보세요':r.d)}</h1><p>${send?'공유창에서 보낼 친구를 고르면 이 그림이 상자로 가요.':r.go=='cookie'?'쿠키는 발도장 1개로 깰 수 있어요.':'생일과 이름을 넣으면 무료로 먼저 볼 수 있어요.'}</p>${send?'':`<p class="w"><svg viewBox="0 0 60 56" aria-hidden="true"><ellipse cx="30" cy="38" rx="14" ry="11.5"/><ellipse cx="11" cy="24" rx="5.5" ry="7"/><ellipse cx="23" cy="13" rx="5.5" ry="7.5"/><ellipse cx="38" cy="13" rx="5.5" ry="7.5"/><ellipse cx="50" cy="24" rx="5.5" ry="7"/></svg><span>${r.go=='cookie'?'처음 오셨다면 환영 발도장 2개를 드려요.':'처음 오셨다면 무료 운세를 여는 발도장 2개도 드려요.'}</span></p>`}</div>
 <div class="g">${send?`<button class="a" id="sh">공유창 열기</button><a class="b" href="/?go=${r.go}">${e(r.cta)}</a>`:`<a class="a" href="/?go=${r.go}">${e(r.cta)}</a><button class="b" id="sh">이 그림 공유하기</button>`}</div>
 </main>
 <script>
-{const b=document.getElementById('sh'),t=${JSON.stringify(r.t).replace(/</g,'\\u003c')}+'\\n'+location.origin+location.pathname;b.onclick=async()=>{if(window.KTALK&&KTALK.talk){b.disabled=true;const k=await KTALK.send(${JSON.stringify(r.t+'\n'+r.d).replace(/</g,'\\u003c')},${JSON.stringify(code)});b.disabled=false;if(k)return}if(navigator.share)try{await navigator.share({title:${JSON.stringify(NAME)},text:t});return}catch(e){if(e&&e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);b.textContent='복사했어요. 대화창에 붙여넣어 주세요'}catch{prompt('이 글을 복사해 주세요',t)}}}
+{const b=document.getElementById('sh'),t=location.origin+location.pathname;b.onclick=async()=>{if(window.KTALK&&KTALK.talk){b.disabled=true;const k=await KTALK.send(${JSON.stringify(r.t+'\n'+r.d).replace(/</g,'\\u003c')},${JSON.stringify(code)});b.disabled=false;if(k)return}if(navigator.share)try{await navigator.share({url:t});return}catch(e){if(e&&e.name=='AbortError')return}try{await navigator.clipboard.writeText(t);b.textContent='주소를 복사했어요. 대화창에 붙여넣어 주세요'}catch{prompt('이 주소를 복사해 주세요',t)}}}
 </script>
 </body></html>`};
 module.exports=async(req,res)=>{
