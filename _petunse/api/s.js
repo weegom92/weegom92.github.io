@@ -34,6 +34,7 @@ main{max-width:480px;margin:auto;min-height:100dvh;padding:18px 20px max(28px,en
 .c{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0 30px}
 img{display:block;width:100%;height:auto;border-radius:20px;border:3px solid #14122b;background:#ffffff30}
 h1{font-size:clamp(28px,8.4vw,36px);line-height:1.24;font-weight:800;letter-spacing:-.03em;margin-top:30px;text-wrap:balance}p{margin-top:12px;opacity:.92}
+.w{display:flex;gap:9px;font-weight:700;opacity:1;text-wrap:balance}.w svg{flex:none;width:21px;height:20px;margin-top:4px;fill:${dark?'#d42a66':'#d9ff43'}}
 .g{display:grid;gap:10px}.g>*{display:grid;place-items:center;min-height:58px;border:0;border-radius:18px;padding:12px 22px;font:inherit;font-size:18px;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}
 .g>:disabled{opacity:.55}.a{background:${dark?'#14122b':'#d9ff43'};color:${dark?'#fff':'#14122b'}}.b{background:${dark?'#14122b14':'#ffffff24'};color:inherit}
 </style>
@@ -41,7 +42,7 @@ h1{font-size:clamp(28px,8.4vw,36px);line-height:1.24;font-weight:800;letter-spac
 <body><main>
 <a class="n" href="/"><span><i>pet</i>unse-멍냥궁합</span></a>
 <div class="c"><img src="/s/${code}.jpg?v=${ver}" width="1200" height="600" alt="${e(r.alt)}">
-<h1>${e(send?'이 그림을 친구에게 보내보세요':r.d)}</h1><p>${send?'공유창을 열면 그림과 주소가 함께 가요.':r.go=='cookie'?'하루에 하나 찍는 발도장으로 볼 수 있어요.':'생일과 이름을 넣으면 무료로 먼저 볼 수 있어요.'}</p></div>
+<h1>${e(send?'이 그림을 친구에게 보내보세요':r.d)}</h1><p>${send?'공유창을 열면 그림과 주소가 함께 가요.':r.go=='cookie'?'쿠키는 발도장 1개로 깰 수 있어요.':'생일과 이름을 넣으면 무료로 먼저 볼 수 있어요.'}</p>${send?'':`<p class="w"><svg viewBox="0 0 60 56" aria-hidden="true"><ellipse cx="30" cy="38" rx="14" ry="11.5"/><ellipse cx="11" cy="24" rx="5.5" ry="7"/><ellipse cx="23" cy="13" rx="5.5" ry="7.5"/><ellipse cx="38" cy="13" rx="5.5" ry="7.5"/><ellipse cx="50" cy="24" rx="5.5" ry="7"/></svg><span>${r.go=='cookie'?'처음 오셨다면 환영 발도장 2개를 드려요.':'처음 오셨다면 무료 운세를 여는 발도장 2개도 드려요.'}</span></p>`}</div>
 <div class="g">${send?`<button class="a" id="sh">공유창 열기</button><a class="b" href="/?go=${r.go}">${e(r.cta)}</a>`:`<a class="a" href="/?go=${r.go}">${e(r.cta)}</a><button class="b" id="sh">이 그림 공유하기</button>`}</div>
 </main>
 <script>

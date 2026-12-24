@@ -1,7 +1,7 @@
 /* 카카오톡 공유하기. 아래 키는 화면에 드러나도 되는 자바스크립트 키이고, 카카오 개발자 사이트에 등록한 주소에서만 동작한다.
    새 주소를 쓰게 되면 카카오 쪽(자바스크립트 SDK 도메인, 웹 도메인)에 먼저 등록하고 HOST 에 더한다 */
 (()=>{const HOST=['petunse.vercel.app'];if(!HOST.includes(location.hostname))return;
-const S=location.origin+'/',V='7fb9f2',U=navigator.userAgent,talk=/KAKAOTALK/i.test(U)&&/Android/i.test(U);
+const S=location.origin+'/',V='e5208c',U=navigator.userAgent,talk=/KAKAOTALK/i.test(U)&&/Android/i.test(U);
 const pic=c=>`${S}s/${c}.jpg?v=${V}`;let P;
 const load=()=>P||(P=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';s.integrity='sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj';s.crossOrigin='anonymous';
  s.onload=()=>{try{Kakao.isInitialized()||Kakao.init('1b5232cee296ed9f63526439640ca4ef');ok(Kakao)}catch(e){no(e)}};s.onerror=()=>{P=null;s.remove();no(Error('kakao'))};document.head.append(s)}));
