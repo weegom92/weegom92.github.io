@@ -1,0 +1,6 @@
+/* 토막을 이어 붙인 그림이 한 번에 그린 그림과 글자 하나까지 같은지 무작위로 견줘 본다. node pcheck.mjs [개수] */
+import {createRequire} from 'module';import fs from 'fs';import {read,join} from '../server/share.js';const q=createRequire(import.meta.url),T=q('./lib.js'),A=T.A,{looks:LK}=q('./data.json'),P=new URL('../public/p/',import.meta.url).pathname;
+const LKS=LK.map((n,i)=>A.SPR[n]?i:-1).filter(i=>i>=0),n=k=>Math.floor(Math.random()*k),R=L=>L[n(L.length)],RELS=Object.keys(A.REL),ARTS=Object.values(A.PAST).flat().map(p=>p.art),G=()=>R('fm');
+const mk={m:()=>`m-${n(101)}-${R(RELS)}-${R(LKS)}-${G()}${n(5)?'':'-r'}`,s:()=>`s-${R(ARTS)}-${R(LKS)}-${G()}`,y:()=>`y-${2026+n(6)}-${n(A.YT.length)}-${R(LKS)}`,o:()=>`o-${2026+n(6)}-${n(A.OT.length)}-${G()}`,n:()=>`n-${n(A.NA1.length)}-${R(LKS)}`,f:()=>`f-${R(LKS)}`,c:()=>`c-${n(A.COOK.length)}`};
+let bad=0;const N=+process.argv[2]||150,bin=f=>new Uint8Array(fs.readFileSync(P+f+'.bin'));for(let i=0;i<N;i++){const c=mk['mmmssssyyonnfcc'[i%15]]();try{const r=read(c),j=Buffer.from(join(bin('head'),r.parts.map(bin)));if(!j.equals(T.join(await T.segs(c)))){bad++;console.log('다름',c)}}catch(e){bad++;console.log('멈춤',c,e.message)}}
+console.log('그림',N,'장 견줌, 실패',bad);process.exit(bad?1:0);

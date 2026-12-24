@@ -1,4 +1,4 @@
-# petunse-멍냥궁합: _web 폴더가 바뀌면 클라우드플레어에 올린다.
+# petunse-멍냥궁합: _web 폴더가 바뀌면 공유 그림을 그려서 클라우드플레어에 올린다.
 # 비밀 값 세 가지(CLOUDFLARE_API_TOKEN, KAKAO_KEY, KAKAO_SECRET)는 저장소 설정의 Secrets 에만 있고 기록에는 별표로 가려진다.
 name: petunse
 on:
@@ -14,18 +14,54 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      KAKAO_KEY: ${{ secrets.KAKAO_KEY }}
-      KAKAO_SECRET: ${{ secrets.KAKAO_SECRET }}
-      WRANGLER_SEND_METRICS: 'false'
+    defaults:
+      run:
+        working-directory: _web
     steps:
       - uses: actions/checkout@v6
-      - name: 비밀 값이 들어 있는지 보기
-        run: |
-          for n in CLOUDFLARE_API_TOKEN KAKAO_KEY KAKAO_SECRET; do if [ -n "${!n}" ]; then echo "$n 있음"; else echo "$n 없음"; fi; done
+      - name: 지난번에 그린 공유 그림 꺼내기
+        id: p
+        uses: actions/cache@v6
+        with:
+          path: _web/draw/out
+          key: petunse-draw-${{ hashFiles('_web/draw/**', '_web/public/img/**') }}
+      - name: 그림 그릴 준비
+        working-directory: _web/draw
+        run: npm ci --no-audit --no-fund && gcc -O2 -DW=960 enc.c -o enc960 -lm && node -v
+      - name: 공유 그림 새로 그리기
+        if: steps.p.outputs.cache-hit != 'true'
+        working-directory: _web/draw
+        run: node make.js
+      - name: 그림을 제자리에 놓기
+        working-directory: _web/draw
+        run: node data.js && rm -rf ../public/p && cp -r out ../public/p && rm -f ../public/p/*.json && find ../public -type f | wc -l
+      - name: 새로 그린 그림 견줘 보기
+        if: steps.p.outputs.cache-hit != 'true'
+        working-directory: _web/draw
+        run: node pcheck.mjs 200
+      - name: 클라우드플레어 열쇠가 있나 보기
+        run: if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "있음"; else echo "::notice::아직 CLOUDFLARE_API_TOKEN 이 없어서 올리지 않고 끝낸다"; fi
+      - name: 계정
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: bash deploy.sh account
+      - name: 기록 저장소
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: bash deploy.sh db
+      - name: 사이트 자리
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: bash deploy.sh project
+      - name: 카카오 열쇠
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        env:
+          KAKAO_KEY: ${{ secrets.KAKAO_KEY }}
+          KAKAO_SECRET: ${{ secrets.KAKAO_SECRET }}
+        run: bash deploy.sh secrets
       - name: 올리기
-        if: env.CLOUDFLARE_API_TOKEN != '' && hashFiles('_web/deploy.sh') != ''
-        working-directory: _web
-        run: bash deploy.sh
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: bash deploy.sh upload
+      - name: 실제 주소 확인
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: bash deploy.sh check

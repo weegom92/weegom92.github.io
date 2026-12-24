@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>petunse-멍냥궁합으로 가는 중</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;text-align:center;font:700 18px/1.6 system-ui,sans-serif;background:#2f4bff;color:#fff;word-break:keep-all}</style>
+</head>
+<body><p>보던 기록을 옮기고 있어요</p>
+<script>
+/* 예전 주소(vercel, github)에 남아 있던 기록을 들고 온 손님. 우리 예전 주소에서 온 것만 받고, 정해진 열쇠만 놓아둔다 */
+(async()=>{let to='/';try{
+ const z=location.hash.slice(1),b=Uint8Array.from(atob(z.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));history.replaceState(null,'',location.pathname);
+ if(["https://petunse.vercel.app/", "https://weegom92.github.io/"].some(u=>document.referrer.startsWith(u))){
+  const t=z[0]=='z'?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(b),j=JSON.parse(t),D={};
+  const go=String(j.s||'').match(/^\?go=[a-z0-9]{1,12}$/),h=String(j.h||'').match(/^#[a-z]+[0-9]*(-\d+)?$/);to='/'+(go?go[0]:'')+(h?h[0]:'');
+  const tidy=v=>typeof v=='string'?/^data:/.test(v)?/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)?v:'':v.replace(/[<>]/g,''):Array.isArray(v)?v.map(tidy):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,q])=>[tidy(k),tidy(q)])):v;
+  for(const k in j.d)if(/^mn-(mine|match|yeop|book|log|pay|tcr|cur|hall|mood|day|rep|ms|ox|psp|pun|pgn)$/.test(k)&&typeof j.d[k]=='string'){const v=j.d[k];try{const q=JSON.parse(v);if(k=='mn-hall')for(const i in q.h)if(!q.h[i]?.o?.pn)delete q.h[i];D[k]=typeof q=='object'?JSON.stringify(tidy(q)):String(q)}catch{if(k=='mn-ms')D[k]=tidy(v)}}
+  if(Object.keys(D).length)localStorage.setItem('mn-mv',JSON.stringify(D))}
+}catch{}location.replace(to)})();
+</script>
+</body></html>
