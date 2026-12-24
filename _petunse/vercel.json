@@ -1,25 +1,10 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "headers": [
+  "redirects": [
     {
-      "source": "/img/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    }
-  ],
-  "functions": {
-    "api/s.js": {
-      "includeFiles": "img/**"
-    }
-  },
-  "rewrites": [
-    {
-      "source": "/s/(.*)",
-      "destination": "/api/s?c=$1"
+      "source": "/s/:path*",
+      "destination": "https://petunse.pages.dev/s/:path*",
+      "permanent": false
     }
   ]
 }

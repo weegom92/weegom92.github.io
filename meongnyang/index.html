@@ -8,12 +8,20 @@
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="petunse-멍냥궁합">
 <meta property="og:title" content="petunse-멍냥궁합, 전생에 우리 무슨 사이였을까?">
 <meta property="og:description" content="내 사주와 우리 아이 사주로 보는 반려동물 궁합. 전생 이야기부터 타로, 2027 신년운세까지 무료로 먼저 볼 수 있어요.">
-<meta property="og:url" content="https://petunse.vercel.app/">
-<meta property="og:image" content="https://petunse.vercel.app/og.jpg?v=6ec44e"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600">
-<link rel="canonical" href="https://petunse.vercel.app/">
-<script>location.replace('https://petunse.vercel.app/'+location.search+location.hash)</script>
-<meta http-equiv="refresh" content="0;url=https://petunse.vercel.app/">
+<meta property="og:url" content="https://petunse.pages.dev/">
+<meta property="og:image" content="https://petunse.pages.dev/og.jpg?v=6ec44e"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="600">
+<link rel="canonical" href="https://petunse.pages.dev/">
+<script>/* 예전 주소: 이 브라우저에 남은 기록을 한 번만 들고 새 주소로 간다. 기록은 주소의 # 뒤에 실려서 서버로는 가지 않는다 */
+(async()=>{const N='https://petunse.pages.dev/';let to=N+location.search+location.hash;try{const L=localStorage,u=L.getItem('mn-user')||'',D={};
+ if(!L.getItem('mn-mved'))for(let i=0;i<L.length;i++){const k=L.key(i),m=!/^mn-/.test(k)?'':u?(k.endsWith('@'+u)?k.slice(0,-u.length-1):''):k.includes('@')?'':k;if(m&&!/^mn-(user|users|mved)$/.test(m))D[m]=L.getItem(k)}
+ if(Object.keys(D).length){const b64=a=>{let s='';for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode(...a.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  const pack=async()=>{const t=new TextEncoder().encode(JSON.stringify({d:D,s:location.search,h:location.hash}));try{return'z'+b64(new Uint8Array(await new Response(new Blob([t]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()))}catch{return'j'+b64(t)}};
+  let z=await pack();if(z.length>6e4&&D['mn-hall']){const H=JSON.parse(D['mn-hall']);for(const k in H.h)H.h[k].ph='';D['mn-hall']=JSON.stringify(H);z=await pack()}
+  if(z.length<3e5){L.setItem('mn-mved',String(Date.now()));to=N+'mv#'+z}}
+}catch{}location.replace(to)})();
+setTimeout(()=>location.replace('https://petunse.pages.dev/'),5000)</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://petunse.pages.dev/"></noscript>
 <style>body{margin:0;min-height:100vh;display:grid;place-content:center;gap:18px;text-align:center;font-family:system-ui,sans-serif;background:#2f4bff;color:#fff;word-break:keep-all}p{margin:0;font-size:18px;font-weight:700}a{color:#14122b;background:#d9ff43;border-radius:99px;padding:13px 26px;font-weight:800;text-decoration:none}</style>
 </head>
-<body><p>petunse-멍냥궁합이 새 주소로 이사했어요</p><a href="https://petunse.vercel.app/">새 주소로 가기</a></body>
+<body><p>petunse-멍냥궁합이 새 주소로 이사했어요</p><a href="https://petunse.pages.dev/">새 주소로 가기</a></body>
 </html>
