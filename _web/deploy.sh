@@ -35,7 +35,7 @@ upload) # 올리기
   $W pages deploy public --project-name "$P" --branch main --commit-dirty=true 2>&1 | grep -v '^$' | tail -15;;
 check) # 실제 주소에서 하나씩 열어 본다
   for i in $(seq 30); do [ "$(curl -s -o /dev/null -w '%{http_code}' "$SITE/")" = 200 ] && break; sleep 5; done; bad=0
-  t(){ local r; r=$(curl -s -o /tmp/o -w '%{http_code} %{content_type}' "$SITE$1"); if [[ "$r" == $2* ]]; then echo "ok   $1 → $r $(stat -c %s /tmp/o)"; else echo "실패 $1 → $r (바란 것 $2)"; bad=$((bad+1)); fi; }
+  t(){ local r n; for n in 1 2 3 4 5 6; do r=$(curl -s -o /tmp/o -w '%{http_code} %{content_type}' "$SITE$1") || true; [[ "$r" == 5* || "$r" == 000* ]] || break; sleep 8; done; if [[ "$r" == $2* ]]; then echo "ok   $1 → $r $(stat -c %s /tmp/o)"; else echo "실패 $1 → $r (바란 것 $2)"; bad=$((bad+1)); fi; }
   t / '200 text/html'; t /privacy '200 text/html'; t /mv '200 text/html'; t /kk.js '200 '; t /og.jpg '200 image/jpeg'; t /s/m-93-give-19-f '200 text/html'; t /s/m-93-give-19-f.jpg '200 image/jpeg'; t /s/c-1099.jpg '200 image/jpeg'; t /s/x-1 '302'; t /api/me '401 application/json'; t /no/such '404'
   L=$(curl -s -o /dev/null -w '%{redirect_url}' -H "Cookie: pt_st=$(printf 'a%.0s' $(seq 24)).i.1" "$SITE/api/login"); echo "로그인 단추가 가는 곳: ${L%%\?*}"
   [ $bad = 0 ] || stop "실제 주소에서 $bad 가지가 이상해요";;

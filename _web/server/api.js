@@ -50,7 +50,7 @@ async function kakao(q,env,u){const Q=u.searchParams,m=(cook(q).pt_st||'').match
  await prep(env);
  if(mode=='b'){const z=await who(q,env);if(!z||z.kid!==kid)return bad('xb');
   await fetch(KAPI(env)+'/v1/user/unlink',{method:'POST',headers:H}).then(r=>{if(!r.ok)console.error('연결 끊기',r.status)}).catch(()=>{});
-  await env.DB.batch(['DELETE FROM d WHERE u=?','DELETE FROM s WHERE u=?','DELETE FROM u WHERE id=?'].map(s=>env.DB.prepare(s).bind(z.id)));return away('/?in=bye',[outSt,...outIn])}
+  await wipe(env,z.id);return away('/?in=bye',[outSt,...outIn])}
  const get=()=>env.DB.prepare('SELECT id FROM u WHERE kid=?').bind(kid).first();let z=await get();
  if(!z){if(ag!==AGREE)return bad('ag');
   await env.DB.prepare('INSERT INTO u(id,kid,n,c,s,a) VALUES(?,?,?,?,?,?) ON CONFLICT(kid) DO NOTHING').bind('k'+rnd(9),kid,nick,now,now,AGREE+'@'+now).run();z=await get()}
@@ -87,6 +87,24 @@ async function write(q,env,u){if(q.headers.get('Origin')!==u.origin)return json(
 
 async function out(q,env,u){if(q.headers.get('Origin')!==u.origin)return json({e:'origin'},403);const t=cook(q)['__Host-pt'];if(t)await env.DB.prepare('DELETE FROM s WHERE h=?').bind(await sha(t)).run();return json({ok:1},200,outIn)}
 
-export async function api(q,env){const u=new URL(q.url),p=u.pathname.replace(/^\/api\/?/,''),m=q.method,f={'GET login':login,'GET kakao':kakao,'GET me':read,'PUT me':write,'POST out':out}[m+' '+p];
+/* 카카오 쪽에서 연결을 끊은 사람(카카오계정 관리의 '연결된 서비스', 카카오 탈퇴)의 기록도 지운다: 계정 상태 변경 웹훅(User Unlinked).
+   카카오가 서명한 알림(SET)만 믿는다. 보낸 곳, 받을 앱, 공개키로 본 서명이 모두 맞아야 하고, 비밀 값은 필요 없다.
+   늦게 다시 온 알림이 그 뒤에 새로 로그인한 사람을 지우지 않게, 끊긴 때보다 나중에 로그인한 사람은 건너뛴다 */
+const UNL='https://schemas.openid.net/secevent/oauth/event-type/user-unlinked';let JW=null,JT=0;
+const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),part=t=>JSON.parse(new TextDecoder().decode(b64(t)));
+const keyOf=async(env,kid)=>{const has=()=>JW?.find(k=>k.kid===kid&&k.kty=='RSA');if(!has()&&Date.now()-JT>6e4||Date.now()-JT>DAY){JT=Date.now();const R=await fetch(KAUTH(env)+'/.well-known/jwks.json');if(R.ok)JW=(await R.json()).keys||[]}return has()};
+async function hook(q,env){const bad=(err,description)=>json({err,description},400);
+ if(!env.KAKAO_KEY)return json({e:'off'},503);if(+(q.headers.get('Content-Length')||0)>2e4)return bad('invalid_request','too large');
+ const t=(await q.text()).trim(),P=t.split('.');if(P.length!=3||t.length>2e4)return bad('invalid_request','not a SET');let h,p;try{h=part(P[0]);p=part(P[1])}catch{return bad('invalid_request','not a SET')}
+ if(p.iss!=='https://kauth.kakao.com')return bad('invalid_issuer','unexpected iss');if(![].concat(p.aud).includes(env.KAKAO_KEY))return bad('invalid_audience','unexpected aud');
+ const j=h.alg==='RS256'&&await keyOf(env,h.kid);if(!j)return bad('invalid_key','unknown key');
+ const k=await crypto.subtle.importKey('jwk',{kty:'RSA',n:j.n,e:j.e,alg:'RS256',ext:true},{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+ let g=false;try{g=await crypto.subtle.verify('RSASSA-PKCS1-v1_5',k,b64(P[2]),new TextEncoder().encode(P[0]+'.'+P[1]))}catch{}if(!g)return bad('invalid_key','bad signature');
+ const e=p.events?.[UNL],id=String(e?.subject?.sub??p.sub??''),at=(+(p.toe||p.iat)||0)*1e3;
+ if(e&&/^\d{1,20}$/.test(id)&&at){await prep(env);const z=await env.DB.prepare('SELECT id FROM u WHERE kid=? AND s<=?').bind(id,at+5e3).first();if(z)await wipe(env,z.id)}
+ return send(null,202,{},[])}
+const wipe=(env,id)=>env.DB.batch(['DELETE FROM d WHERE u=?','DELETE FROM s WHERE u=?','DELETE FROM u WHERE id=?'].map(s=>env.DB.prepare(s).bind(id)));
+
+export async function api(q,env){const u=new URL(q.url),p=u.pathname.replace(/^\/api\/?/,''),m=q.method,f={'GET login':login,'GET kakao':kakao,'GET me':read,'PUT me':write,'POST out':out,'POST hook':hook}[m+' '+p];
  if(!f)return json({e:'none'},404);
  try{return await f(q,env,u)}catch(x){console.error(m,p,x?.message||x);return p=='login'||p=='kakao'?away('/?in=x',[outSt]):json({e:'err'},500)}}
