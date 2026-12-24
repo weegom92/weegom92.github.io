@@ -1,0 +1,31 @@
+# petunse-멍냥궁합: _web 폴더가 바뀌면 클라우드플레어에 올린다.
+# 비밀 값 세 가지(CLOUDFLARE_API_TOKEN, KAKAO_KEY, KAKAO_SECRET)는 저장소 설정의 Secrets 에만 있고 기록에는 별표로 가려진다.
+name: petunse
+on:
+  push:
+    branches: [main]
+    paths: ['_web/**', '.github/workflows/petunse.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: petunse
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      KAKAO_KEY: ${{ secrets.KAKAO_KEY }}
+      KAKAO_SECRET: ${{ secrets.KAKAO_SECRET }}
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v6
+      - name: 비밀 값이 들어 있는지 보기
+        run: |
+          for n in CLOUDFLARE_API_TOKEN KAKAO_KEY KAKAO_SECRET; do if [ -n "${!n}" ]; then echo "$n 있음"; else echo "$n 없음"; fi; done
+      - name: 올리기
+        if: env.CLOUDFLARE_API_TOKEN != '' && hashFiles('_web/deploy.sh') != ''
+        working-directory: _web
+        run: bash deploy.sh
