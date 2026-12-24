@@ -298,6 +298,9 @@ textarea{font:inherit;font-size:17px;line-height:1.75;width:100%;border:0;border
 #byd ul{margin:0 0 18px;padding-left:20px}#byd li{margin:4px 0}
 </style>
 <style>
+.cpb{background:#f3f2f8;border-radius:26px;padding:18px 18px 16px;margin:56px 0 0}.cpn{font-size:15px;font-weight:700;line-height:1.5;color:var(--blue);margin:0;word-break:keep-all}.cpn b{display:inline-block;background:var(--blue);color:#fff;border-radius:7px;padding:0 7px;margin-right:3px;font-size:13px;line-height:1.65}.cpt{background:#eef0ff;padding:10px 20px 11px;font-size:13.500px;font-weight:600}.cpb .cpn{margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid #dcdae6}.cpb h3{font-size:20px;line-height:1.4;margin:0 0 12px;text-wrap:balance}.cpb a{display:grid;grid-template-columns:76px 1fr;gap:4px 14px;align-items:center;background:#fff;border-radius:20px;padding:12px 16px 14px 12px;color:var(--ink);text-decoration:none;line-height:1.45}.cpb svg{width:76px;height:84px}.cpb a b{display:block;font-size:18px}.cpb small{display:block;font-size:14.500px;color:var(--soft)}.cpb a i{grid-column:1/-1;font-style:normal;font-size:15px;font-weight:700;line-height:1.4;margin:6px 4px 0}.cpb i small{font-weight:400}.cpb em{grid-column:1/-1;font-style:normal;font-weight:700;text-align:center;background:var(--ink);color:#fff;border-radius:16px;padding:12px;margin-top:6px}.cpb+.acts{margin-top:72px}.rdt .cpb{margin:46px 0 0}
+</style>
+<style>
 #tab{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),420px);background:#fff;border-radius:28px;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;box-shadow:0 6px 28px #14122b38;z-index:5}#tab a{display:grid;justify-items:center;gap:1px;padding:7px 0 5px;border-radius:22px;color:var(--soft);text-decoration:none;font-size:13px;font-weight:600}#tab a.on{background:var(--ink);color:#fff}#tab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 </style>
 <nav id="tab"><a href="#home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>홈</a><a href="#paw"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/><circle cx="12" cy="15" r="1.800"/></svg><i id="tdot" hidden></i>오늘</a><a href="#match"><svg viewBox="0 0 24 24"><path d="M12 20C2 13 4 5 8.500 5 11 5 12 8 12 8s1-3 3.500-3C20 5 22 13 12 20z"/></svg>궁합</a><a href="#tarot"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M12 8l1.200 2.800L16 12l-2.800 1.200L12 16l-1.200-2.800L8 12l2.800-1.200z"/></svg>타로</a><a href="#my"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c.8-4.500 4-6.500 8-6.500s7.200 2 8 6.500z"/></svg>마이</a></nav>
@@ -3550,7 +3553,25 @@ const mans=g=>Object.values(MAN[g]).map(a=>a[a.length-1]),face_=n=>[BODY_[n],EYE
 const warm=k=>{try{const n=petF(),g=mx();ahead([...face_(n),...['wave','stand','cheek','big'].map(r=>MAN[g][r]?.at(-1))]);if(!k){ahead([...['치즈','비글','토끼'].flatMap(face_),MAN.w.big?.at(-1),MAN.m.big?.at(-1)]);return}if(navigator.connection?.saveData)return;ahead([...Object.keys(PIC).filter(q=>/^(bg|ob|back)/.test(q)).map(q=>PIC[q]),...mans(g),...Object.values(ACC).map(a=>a.at(-1)),...Object.values(PIC)])}catch(e){}};
 const s0=show;show=function(v,n){const x=s0.apply(this,arguments);setTimeout(()=>warm(!/^(home|start|my|shop|day)$/.test(v)),400);return x};const r0=ritual1;ritual1=function(g){warm(1);return r0.apply(this,arguments)};
 addEventListener('load',()=>setTimeout(()=>warm(0),900))}
-const cpPut=()=>{};
+/* ---------- 쿠팡 파트너스 추천: 웹에 올린 판에만 있다 ----------
+   CPL 은 {자리:[파트너스 링크, 상품 이름]}. 링크를 넣은 자리만 보인다. 떠난 아이의 화면, 추모관, 편지, 마음 상담, 1닢으로 연 풀이 안에는 넣지 않는다.
+   파트너스 운영정책(2026.9.7)과 경제적 이해관계 표시 가이드를 따른다:
+   - 정해진 문구를 그대로, 본문보다 눈에 띄는 색으로, 추천이 있는 화면의 맨 위와 추천 상자의 맨 위에 적는다
+   - 누르라고 조르는 말을 쓰지 않고, 다른 버튼과 떨어뜨려 놓는다
+   - 추천을 보거나 누른 대가로 발도장 같은 것을 주지 않는다. 시험할 때도 링크는 열지 않는다 */
+const CPL={"cat-0": ["https://link.coupang.com/a/jKzmhRGbpk", "GERDU 대형 다층 캣타워"], "cat-1": ["https://link.coupang.com/a/jKzmI7UROK", "딩동펫 우드 야옹이 낚시대 세트"], "cat-2": ["https://link.coupang.com/a/jKzmNFpNbo", "딩동펫 공룡알 숨숨 하우스"], "cat-3": ["https://link.coupang.com/a/jKzmRZySOq", "행복한댕냥이 원터치 케어 브러쉬"], "cat-4": ["https://link.coupang.com/a/jKzmWuAzFQ", "트윙클펫 스테인리스 급수기 2.4L"], "dog-0": ["https://link.coupang.com/a/jKzm5wC9i8", "딩동펫 노즈워크 담요"], "dog-1": ["https://link.coupang.com/a/jKzndVw7Nc", "코멧 펫 라텍스볼 2종 세트"], "dog-2": ["https://link.coupang.com/a/jKznh04Iq4", "쁘리엘르 원스 극세사 방석"], "dog-3": ["https://link.coupang.com/a/jKznmsHdJI", "베니즈 베이직 하네스"], "dog-4": ["https://link.coupang.com/a/jKznqWwIAC", "탐사 강아지 물통"], "cat-new": ["https://link.coupang.com/a/jKzm0Uvub6", "푸르미 하드형 이동장"], "dog-new": ["https://link.coupang.com/a/jKznvhXQv6", "페밀리펫 행복켄넬 이동장"]},CPN='이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',CPI={
+cat:[['캣타워','높은 자리가 하나 생기면 위로 뻗는 나무의 기운이 채워져요.'],['깃털 낚싯대','짧고 신나게 뛰고 나면 불의 기운이 살아나요. 다 놀면 손이 닿지 않는 곳에 치워주세요.'],['숨숨집','언제든 들어갈 내 자리가 있다는 안심이 흙의 기운이에요.'],['고양이 빗','같은 시간에 하는 짧은 빗질이 쇠의 기운을 채워줘요.'],['고양이 정수기','졸졸 흐르는 물 곁이 물의 기운이 모이는 자리예요.']],
+dog:[['노즈워크 담요','숨은 냄새를 찾아 나서는 일이 나무의 기운이에요.'],['공 장난감','주고받는 공놀이가 불의 기운을 피워줘요.'],['푹신한 방석','늘 같은 자리에 놓인 방석이 흙의 기운이에요.'],['하네스','몸에 꼭 맞는 줄로 걷는 산책이 쇠의 기운을 채워줘요.'],['산책 물병','산책길에 챙긴 물 한 모금이 물의 기운을 채워줘요.']],
+new:{cat:['고양이 이동장','집에 오는 첫날부터 병원 가는 날까지 제일 먼저 필요한 물건이에요.'],dog:['강아지 이동장','집에 오는 첫날부터 병원 가는 날까지 제일 먼저 필요한 물건이에요.']}};
+const cpLow=p=>{const m=mod((p.p[2][0]>>1)-1,5);return[m,0,1,2,3,4].reduce((q,i)=>p.e[i]<p.e[q]?i:q)};
+const cpSay=c=>`<p class="cpn${c}"><b>광고</b> ${CPN}</p>`;
+const cpBox=(s,k,h,pic)=>{const u=CPL[s+'-'+k],z=k=='new'?CPI.new[s]:CPI[s]?.[k];return u&&z?`<section class="cpb">${cpSay('')}<h3>${h}</h3><a href="${u[0]}" target="_blank" rel="sponsored nofollow noopener"><svg viewBox="0 0 200 220" aria-hidden="true">${pic}</svg><span><b>${z[0]}</b><small>${z[1]}</small></span><i>${u[1]}<small>후기가 많고 잘 팔리는 제품으로 골랐어요</small></i><em>쿠팡에서 보기</em></a></section>`:''};
+/* 화면마다 한 자리: 궁합 결과(둘의 사주 아래, 아이에게 제일 적은 기운), 오늘의 운세(오늘 들어온 기운), 어울리는 아이(맞이할 준비) */
+function cpPut(v){const V=$('v-'+v);V.querySelectorAll('.cpb,.cpt').forEach(e=>e.remove());if(demo||o.rb||!Object.keys(CPL).length)return;const s=sp();let h='',t=null;
+ if(v=='match'&&b){const k=cpLow(b);h=cpBox(s,k,`${esc(pet())}에게 ${b.e[k]?'제일 적은':'없는'} ${EL[k]}의 기운,<br>이런 물건과 잘 맞아요`,petPic({...o},'hap'));t=V.querySelector('.p4')?.parentElement.parentElement}
+ if(v=='day'){const k=dayR(new Date).q[0]>>1;h=cpBox(s,k,`오늘은 ${EL[k]}의 기운이 드는 날,<br>이런 물건과 잘 맞아요`,petPic({...o},'hap'));t=[...V.querySelectorAll('.luck')].pop()?.closest('section')}
+ if(v=='breed'){const k=document.querySelector('[name=bk]:checked')?.value;if(!k)return;h=cpBox(k,'new','새 식구를 맞이하기 전에<br>준비해두면 좋아요',art('p.'+k+'.base'));t=$('bp')}
+ if(h&&t){t.insertAdjacentHTML('afterend',h);V.insertAdjacentHTML('afterbegin',cpSay(' cpt'))}}
 /* ---------- 카카오 로그인과 저장: 웹에 올린 판에만 있다 ----------
    로그인하면 그 사람의 칸(열쇠@사람)에 적히는 것을 서버에도 그대로 적는다. 화면은 늘 이 기기의 사본을 먼저 보여주고,
    바뀐 열쇠만 모아 잠시 뒤에 올린다. 아직 못 올린 열쇠는 mn-sy@사람 의 q 에 남아 다음에 다시 올라간다.
