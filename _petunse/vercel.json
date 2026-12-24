@@ -10,5 +10,16 @@
         }
       ]
     }
+  ],
+  "functions": {
+    "api/s.js": {
+      "includeFiles": "img/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/s/(.*)",
+      "destination": "/api/s?c=$1"
+    }
   ]
 }
