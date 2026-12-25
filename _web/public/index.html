@@ -3556,25 +3556,33 @@ const s0=show;show=function(v,n){const x=s0.apply(this,arguments);setTimeout(()=
 addEventListener('load',()=>setTimeout(()=>warm(0),900))}
 /* ---------- 쿠팡 파트너스 추천: 웹에 올린 판에만 있다 ----------
    CPL 은 {자리:[파트너스 링크, 상품 이름]}. 링크를 넣은 자리만 보인다. 떠난 아이의 화면, 추모관, 편지, 마음 상담, 1닢으로 연 풀이 안에는 넣지 않는다.
-   자리 이름: cat-0~4 와 dog-0~4 는 아이, own-0~4 는 보호자(모두 나무 불 흙 쇠 물 차례), cat-new 와 dog-new 는 새 식구
+   자리 이름: cat-0~4 와 dog-0~4 는 아이, own-0~4 는 보호자(모두 나무 불 흙 쇠 물 차례), cat-new 와 dog-new 는 새 식구. own 은 뒤에 갈래가 더 붙는다(아래 own 설명)
    파트너스 운영정책(2026.9.7)과 경제적 이해관계 표시 가이드를 따른다:
    - 정해진 문구를 그대로, 본문과 다른 색으로, 추천 상자의 맨 위(링크보다 먼저 보이는 자리)에 적고 제목 앞에 '광고'를 붙인다. 문구는 한 줄에 들어가는 가장 큰 크기로 쓴다
    - 누르라고 조르는 말을 쓰지 않고, 다른 버튼과 60px 넘게 떨어뜨려 놓는다. 상자는 사주 표보다 작게 둔다
    - 추천을 보거나 누른 대가로 발도장 같은 것을 주지 않는다. 시험할 때도 링크는 열지 않는다 */
-const CPL={"cat-0": ["https://link.coupang.com/a/jKzmhRGbpk", "GERDU 대형 다층 캣타워"], "cat-1": ["https://link.coupang.com/a/jKzmI7UROK", "딩동펫 우드 야옹이 낚시대 세트"], "cat-2": ["https://link.coupang.com/a/jKzmNFpNbo", "딩동펫 공룡알 숨숨 하우스"], "cat-3": ["https://link.coupang.com/a/jKzmRZySOq", "행복한댕냥이 원터치 케어 브러쉬"], "cat-4": ["https://link.coupang.com/a/jKzmWuAzFQ", "트윙클펫 스테인리스 급수기 2.4L"], "dog-0": ["https://link.coupang.com/a/jKzm5wC9i8", "딩동펫 노즈워크 담요"], "dog-1": ["https://link.coupang.com/a/jKzndVw7Nc", "코멧 펫 라텍스볼 2종 세트"], "dog-2": ["https://link.coupang.com/a/jKznh04Iq4", "쁘리엘르 원스 극세사 방석"], "dog-3": ["https://link.coupang.com/a/jKznmsHdJI", "베니즈 베이직 하네스"], "dog-4": ["https://link.coupang.com/a/jKznqWwIAC", "탐사 강아지 물통"], "cat-new": ["https://link.coupang.com/a/jKzm0Uvub6", "푸르미 하드형 이동장"], "dog-new": ["https://link.coupang.com/a/jKznvhXQv6", "페밀리펫 행복켄넬 이동장"]},CPN='이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',CPI={
+const CPL={"cat-0": ["https://link.coupang.com/a/jKzmhRGbpk", "GERDU 대형 다층 캣타워"], "cat-1": ["https://link.coupang.com/a/jKzmI7UROK", "딩동펫 우드 야옹이 낚시대 세트"], "cat-2": ["https://link.coupang.com/a/jKzmNFpNbo", "딩동펫 공룡알 숨숨 하우스"], "cat-3": ["https://link.coupang.com/a/jKzmRZySOq", "행복한댕냥이 원터치 케어 브러쉬"], "cat-4": ["https://link.coupang.com/a/jKzmWuAzFQ", "트윙클펫 스테인리스 급수기 2.4L"], "dog-0": ["https://link.coupang.com/a/jKzm5wC9i8", "딩동펫 노즈워크 담요"], "dog-1": ["https://link.coupang.com/a/jKzndVw7Nc", "코멧 펫 라텍스볼 2종 세트"], "dog-2": ["https://link.coupang.com/a/jKznh04Iq4", "쁘리엘르 원스 극세사 방석"], "dog-3": ["https://link.coupang.com/a/jKznmsHdJI", "베니즈 베이직 하네스"], "dog-4": ["https://link.coupang.com/a/jKznqWwIAC", "탐사 강아지 물통"], "cat-new": ["https://link.coupang.com/a/jKzm0Uvub6", "푸르미 하드형 이동장"], "dog-new": ["https://link.coupang.com/a/jKznvhXQv6", "페밀리펫 행복켄넬 이동장"], "own-0": ["https://link.coupang.com/a/jLM9iurhuu", "양지사 유즈어리 25A"], "own-0-cat": ["https://link.coupang.com/a/jLO6wJlsrc", "고양이 디자인"], "own-0-dog": ["https://link.coupang.com/a/jLO03s6PO8", ""], "own-0-4": ["https://link.coupang.com/a/jLOMyvWuAu", ""], "own-1": ["https://link.coupang.com/a/jLNTaEiCDQ", "홈플래닛 충전식"], "own-2": ["https://link.coupang.com/a/jLOnuuRmUe", "반려인용"], "own-2-cat": ["https://link.coupang.com/a/jLOi1mVom4", "고양이 보호자용"], "own-2-dog": ["https://link.coupang.com/a/jLOzn3JqtU", "강아지 보호자용"], "own-3": ["https://link.coupang.com/a/jLOC4pUYc8", "스탠리 퀜처"], "own-3-0": ["https://link.coupang.com/a/jLORRqMgpw", "그레이"], "own-4": ["https://link.coupang.com/a/jLOHwuXXem", "레토 충전식 무선"], "own-4-0": ["https://link.coupang.com/a/jLOTFVZWRE", "블루"]},CPN='이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',CPI={
 cat:[['캣타워','높은 자리가 하나 생기면 위로 뻗는 나무의 기운이 채워져요.'],['깃털 낚싯대','신나게 뛰고 나면 불의 기운이 살아나요. 놀고 나면 꼭 치워주세요.'],['숨숨집','언제든 들어갈 내 자리가 있다는 안심이 흙의 기운이에요.'],['고양이 빗','같은 시간에 하는 짧은 빗질이 쇠의 기운을 채워줘요.'],['고양이 정수기','졸졸 흐르는 물 곁이 물의 기운이 모이는 자리예요.']],
 dog:[['노즈워크 담요','숨은 냄새를 찾아 나서는 일이 나무의 기운이에요.'],['공 장난감','주고받는 공놀이가 불의 기운을 피워줘요.'],['푹신한 방석','늘 같은 자리에 놓인 방석이 흙의 기운이에요.'],['하네스','몸에 꼭 맞는 줄로 걷는 산책이 쇠의 기운을 채워줘요.'],['산책 물병','산책길에 챙긴 물 한 모금이 물의 기운을 채워줘요.']],
 new:{cat:['고양이 이동장','집에 오는 첫날부터 병원 가는 날까지 제일 먼저 필요한 물건이에요.'],dog:['강아지 이동장','집에 오는 첫날부터 병원 가는 날까지 제일 먼저 필요한 물건이에요.']},
-/* 보호자: 성별과 나이를 타지 않는 생활용품만. 마지막은 그림 속 자세. 초, 디퓨저, 화분은 아이에게 해로운 것이 섞여 있어 넣지 않는다 */
-own:[['다이어리','하루를 적고 계획을 세우는 종이가 위로 뻗는 나무의 기운을 채워줘요.','think'],['무드등','저녁마다 켜두는 따뜻한 불빛이 불의 기운을 살려줘요.','love'],['도자기 머그컵','흙으로 빚은 컵을 두 손으로 감싸는 시간이 흙의 기운을 채워줘요.','mug'],['스테인리스 텀블러','늘 들고 다니는 단단한 텀블러가 쇠의 기운을 채워줘요.','walk'],['미니 가습기','촉촉하게 퍼지는 물안개가 물의 기운을 채워줘요.','cheek']]};
-const cpLow=p=>{const m=mod((p.p[2][0]>>1)-1,5);return[m,0,1,2,3,4].reduce((q,i)=>p.e[i]<p.e[q]?i:q)};
+/* 보호자: 성별과 나이를 타지 않는 생활용품만. 설명은 360px 휴대폰에서도 한 줄(24자 이하). 마지막은 그림 속 자세
+   앞 숫자가 제일 적은 기운이다. 뒤에 숫자가 붙은 것은 둘째로 적은 기운까지 맞을 때(3-0 은 쇠 다음 나무: 회색 표지와 종이), cat 과 dog 가 붙은 것은 그 아이의 보호자일 때 먼저 고른다. 링크가 없는 것은 건너뛰고 기본으로 간다
+   색은 사주 표의 색을 따른다(회색은 쇠, 파랑은 물). 재료처럼 확인하지 못한 것은 문구에 쓰지 않는다. 초, 디퓨저, 화분은 아이에게 해로운 것이 섞여 있어 넣지 않는다 */
+own:{'0':['2027 다이어리','새해의 첫 장이 나무의 기운을 더해줘요.','think'],'0-cat':['다이어리','냥이와 여는 새해가 나무의 기운을 더해줘요.','think'],'0-dog':['반려동물 다이어리','함께 적는 하루가 나무의 기운을 더해줘요.','think'],'0-4':['액막이 명태','문 앞에 걸면 나무와 물의 기운을 더해줘요.','wave'],
+'1':['무드등','저녁마다 켜는 불빛이 불의 기운을 더해줘요.','love'],
+'2':['머그컵','두 손으로 감싼 컵이 흙의 기운을 더해줘요.','mug'],'2-cat':['머그컵','두 손으로 감싼 컵이 흙의 기운을 더해줘요.','mug'],'2-dog':['머그컵','두 손으로 감싼 컵이 흙의 기운을 더해줘요.','mug'],
+'3':['손잡이 텀블러','늘 곁에 둔 텀블러가 쇠의 기운을 더해줘요.','walk'],'3-0':['다이어리','회색 표지는 쇠, 종이는 나무의 기운이에요.','think'],
+'4':['미니 가습기','촉촉한 물안개가 물의 기운을 더해줘요.','cheek'],'4-0':['다이어리','물빛 표지는 물, 종이는 나무의 기운이에요.','think']}};
+/* 다섯 기운을 적은 차례로. 같으면 나를 낳는 기운이 먼저다 */
+const cpOrd=p=>{const m=mod((p.p[2][0]>>1)-1,5);return[m,0,1,2,3,4].filter((x,i)=>!i||x!=m).sort((x,y)=>p.e[x]-p.e[y])},cpLow=p=>cpOrd(p)[0];
+const cpOwn=p=>{const[k,n]=cpOrd(p);return[k+'-'+n,k+'-'+sp(),k].find(x=>CPL['own-'+x])};
 const cpSay=`<p class="cpn">${CPN}</p>`;
 /* 보호자의 얼굴과 어깨까지만 크게 */
 const cpMe=i=>{const r=CPI.own[i][2],k=1.9;return man(r,100,10+manOf(r)[1]*k,k,0,0,1)};
-const cpBox=(s,k,h,go,pic,c='')=>{const u=CPL[s+'-'+k],z=k=='new'?CPI.new[s]:CPI[s]?.[k];return u&&z?`<section class="cpb${c}">${cpSay}<a href="${u[0]}" target="_blank" rel="sponsored nofollow noopener"><svg viewBox="0 0 200 220" aria-hidden="true">${pic}</svg><div><h3><b>광고</b>${h}</h3><strong>${z[0]}<i>${u[1]}</i></strong><small>${z[1]}</small></div><em>${go} 아이템 보기</em></a></section>`:''};
+const cpBox=(s,k,h,go,pic,c='')=>{const u=CPL[s+'-'+k],z=k=='new'?CPI.new[s]:CPI[s]?.[k];return u&&z?`<section class="cpb${c}">${cpSay}<a href="${u[0]}" target="_blank" rel="sponsored nofollow noopener"><svg viewBox="0 0 200 220" aria-hidden="true">${pic}</svg><div><h3><b>광고</b>${h}</h3><strong>${z[0]}${u[1]&&`<i>${u[1]}</i>`}</strong><small>${z[1]}</small></div><em>${go} 아이템 보기</em></a></section>`:''};
 /* 궁합 결과는 둘의 사주에서 보호자 표 아래와 아이 표 아래(저마다 제일 적은 기운), 오늘의 운세는 막대 아래(오늘 들어온 기운), 어울리는 아이는 첫 아이 아래(맞이할 준비) */
 function cpPut(v){const V=$('v-'+v);V.querySelectorAll('.cpb').forEach(e=>e.remove());if(demo||o.rb||!Object.keys(CPL).length)return;const s=sp();let h='',t=null;
- if(v=='match'&&b){const T=[...V.querySelectorAll('.p4')].map(e=>e.parentElement),f=(t,s,p,n,pic)=>{const k=cpLow(p);t.insertAdjacentHTML('afterend',cpBox(s,k,`${esc(n)}에게 ${p.e[k]?'제일 적은':'없는'} ${EL[k]}의 기운`,EL[k]+'의 기운 채워줄',pic(k),' cpm'))};f(T[0],'own',a,me(),cpMe);f(T[1],s,b,pet(),()=>petPic({...o},'hap'));return}
+ if(v=='match'&&b){const T=[...V.querySelectorAll('.p4')].map(e=>e.parentElement),f=(t,s,p,n,pic,own)=>{const k=cpLow(p),i=own?own(p):k;if(i!=null)t.insertAdjacentHTML('afterend',cpBox(s,i,`${esc(n)}에게 ${p.e[k]?'제일 적은':'없는'} ${EL[k]}의 기운`,EL[k]+'의 기운 채워줄',pic(i),' cpm'))};f(T[0],'own',a,me(),cpMe,cpOwn);f(T[1],s,b,pet(),()=>petPic({...o},'hap'));return}
  if(v=='day'){const k=dayR(new Date).q[0]>>1;h=cpBox(s,k,`오늘은 ${EL[k]}의 기운이 드는 날`,EL[k]+'의 기운과 어울리는',petPic({...o},'hap'));t=V.querySelector('.rdt>section')?.previousElementSibling}
  if(v=='breed'){const k=document.querySelector('[name=bk]:checked')?.value;if(!k)return;h=cpBox(k,'new','새 식구를 맞이하기 전에','새 식구를 위한',art('p.'+k+'.base'));t=$('bl')}
  if(h&&t)t.insertAdjacentHTML('afterend',h)}
